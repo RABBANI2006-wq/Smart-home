@@ -1,69 +1,380 @@
-# AuraHome - AI-Powered Smart Home (MERN)
+# 🏠 AuraHome – AI-Powered Smart Home Automation System
 
-Full-stack smart-home platform: real-time device monitoring, an ML predictive-maintenance model trained on a bundled dataset, energy forecasting, a 3D interactive home and a 3D-animated AI assistant.
+<p align="center">
+  <b>Intelligent Home Automation Using MERN Stack, Artificial Intelligence and Machine Learning</b>
+</p>
 
-## Features
-| Area | What's implemented |
+## 📌 1. Project Overview
+
+AuraHome is an AI-powered smart home automation web application developed using the MERN Stack (MongoDB, Express.js, React.js, and Node.js). The system provides an intelligent platform to monitor, control, and manage smart home devices through an interactive dashboard.
+
+The application integrates Artificial Intelligence (AI) and Machine Learning (ML) to provide predictive device maintenance, energy consumption forecasting, and an AI-powered chatbot assistant called **Aura**.
+
+It also provides real-time device monitoring, interactive 3D home visualization, device status updates, and energy usage analysis to improve home automation, convenience, and energy efficiency.
+
+## 🎯 2. Problem Statement
+
+Traditional home automation systems often provide limited device monitoring and manual control capabilities. Users may find it difficult to manage multiple smart devices, monitor electricity consumption, identify device failures, and maintain efficient home operations.
+
+Therefore, an intelligent and centralized smart home automation system is required to integrate device management, real-time monitoring, predictive maintenance, and energy forecasting into a single application.
+
+AuraHome addresses these challenges by combining MERN Stack technology with AI and ML techniques.
+
+## 🔍 3. Research Gap
+
+Existing smart home applications commonly focus on basic device control and monitoring. However, several areas can be improved:
+
+- Limited integration of predictive maintenance capabilities.
+- Lack of intelligent energy consumption forecasting.
+- Limited interaction between users and smart home devices.
+- Insufficient visualization of device health and operating conditions.
+- Need for a centralized platform to manage multiple smart home devices.
+
+**Proposed Solution:** AuraHome integrates real-time monitoring, AI-based predictive maintenance, energy forecasting, an intelligent chatbot, and interactive 3D visualization into one centralized smart home platform.
+
+## 🎯 4. Project Objectives
+
+1. To develop an intelligent smart home automation system using the MERN Stack.
+2. To provide centralized monitoring and control of smart home devices.
+3. To implement real-time device status updates using Socket.IO.
+4. To predict possible device maintenance requirements using Machine Learning.
+5. To forecast energy consumption and estimated electricity costs.
+6. To develop an AI-powered chatbot for natural-language interaction.
+7. To provide interactive 3D visualization of the smart home environment.
+8. To improve user convenience, device management, and energy awareness.
+
+## ⚙️ 5. Proposed System
+
+The proposed system consists of the following major modules:
+
+### 5.1 User Authentication
+- User registration and login.
+- Password encryption using bcrypt.
+- JWT-based authentication.
+- Protected application routes.
+
+### 5.2 Smart Device Management
+- Add and manage smart home devices.
+- Monitor device status.
+- Turn devices ON and OFF.
+- Update device settings.
+- Manage devices according to rooms.
+
+### 5.3 AI-Based Predictive Maintenance
+- Uses Logistic Regression Machine Learning.
+- Analyzes device runtime, temperature, vibration, current, and error count.
+- Predicts the probability of requiring maintenance.
+- Displays device health scores and maintenance recommendations.
+
+### 5.4 Energy Consumption Forecasting
+- Analyzes historical energy usage data.
+- Forecasts energy consumption for the next 24 hours.
+- Calculates estimated electricity costs in INR.
+- Displays energy information using charts.
+
+### 5.5 AI Chatbot – Aura
+- Provides an intelligent chatbot interface.
+- Understands smart home control commands.
+- Supports device operations through natural language.
+- Answers energy and maintenance-related questions.
+- Supports Claude-powered responses when an Anthropic API key is configured.
+
+### 5.6 Real-Time Monitoring
+- Uses Socket.IO for real-time communication.
+- Updates device information without refreshing the page.
+- Displays device health and operating status.
+
+### 5.7 Interactive 3D Home Visualization
+- Uses Three.js for 3D visualization.
+- Displays an interactive home environment.
+- Provides interactive smart device controls.
+- Includes an animated 3D AI assistant.
+
+## 🛠️ 6. Technologies Used
+
+| Category | Technologies |
 |---|---|
-| **MERN** | MongoDB + Mongoose models, Express REST API, React 18 (Vite), Node 20 |
-| **AI integration** | Logistic regression trained at startup on `dataset/maintenance_data.csv` (3,000 rows, ~96% holdout accuracy) for per-device failure probability and top-factor explanation; hourly energy forecast from `dataset/energy_usage.csv`; chatbot **Aura** runs commands ("turn off kitchen lights", "set thermostat to 21") and answers open questions with Claude when `ANTHROPIC_API_KEY` is set |
-| **Real-time monitoring** | Socket.IO (JWT-authenticated) streams telemetry every 2s; live load, health and risk update with no refresh |
-| **3D** | Three.js living room with daylight, shadows, kitchen and sofa; hologram badges and an AI predictive-maintenance panel projected onto 3D anchors; a tablet showing live stats; click any device to toggle; roaming robot vacuum; animated 3D orb assistant |
-| **Regex validation** | Shared rules for email, strong password, names, device/room names, MAC, IPv4 - enforced on client (live feedback + strength meter) and server (422 with field errors) |
-| **React concepts** | Hooks (`useState/useEffect/useMemo/useRef/useCallback/useImperativeHandle`), custom hooks (`useDevices`, `useDebounce`, `usePolling`, `useMediaQuery`), Context auth, protected routes, forwardRef |
-| **DOM & events** | Native `<dialog>` (`showModal`), `querySelector`, `scrollIntoView`, `dataset`, `matchMedia`, keyboard shortcuts (`/` search, `c` chat), pointer events + raycasting, ResizeObserver |
-| **UI/UX** | Glass dark/light theme, responsive (desktop/tablet/phone), skeleton loaders, accessible roles/labels/focus states, reduced-motion support |
-| **Security** | bcrypt, JWT, helmet, rate limiting, input validation, owner-scoped queries |
-| **Testing** | Jest: validators, ML model, chatbot intents. Vitest: client validators |
-| **Deployment** | Dockerfiles + `docker-compose.yml`, `render.yaml`, `client/vercel.json` |
+| Frontend | React.js, HTML, CSS, JavaScript |
+| Backend | Node.js, Express.js |
+| Database | MongoDB, Mongoose |
+| Programming | JavaScript, TypeScript |
+| AI/ML | Logistic Regression, Predictive Analytics |
+| AI Integration | Claude API (Optional) |
+| Real-Time Communication | Socket.IO |
+| 3D Visualization | Three.js |
+| Charts | Recharts |
+| State Management | Context API, Redux Toolkit, Zustand |
+| Authentication | JWT, bcrypt |
+| Testing | Jest, Vitest, Supertest |
+| Development Tools | Visual Studio Code, npm |
+| Deployment | Docker, Render, Vercel |
 
-## Run locally
+## 🏗️ 7. System Architecture
+
+The application follows a client-server architecture.
+
+1. **User Interface:** React.js provides the interactive dashboard.
+2. **API Layer:** Express.js handles client requests.
+3. **Application Server:** Node.js processes application logic.
+4. **Database:** MongoDB stores user accounts and device information.
+5. **AI/ML Services:** Predictive maintenance and energy forecasting process relevant data.
+6. **Real-Time Communication:** Socket.IO delivers live device updates.
+7. **AI Assistant:** Aura processes natural-language commands and provides responses.
+
+## 🔄 8. Implementation Methodology
+
+The project is implemented through the following stages:
+
+1. Requirement analysis and system design.
+2. Frontend development using React.js.
+3. Backend API development using Node.js and Express.js.
+4. MongoDB database integration.
+5. User authentication and authorization.
+6. Smart device management implementation.
+7. Machine Learning model development for predictive maintenance.
+8. Energy forecasting implementation.
+9. AI chatbot integration.
+10. Real-time communication using Socket.IO.
+11. Interactive 3D home visualization.
+12. Application integration and testing.
+
+## 🔗 9. Integration and Testing
+
+Different application modules are integrated to provide a unified smart home automation platform.
+
+**Integration:**
+- React frontend connected to Express backend APIs.
+- Express backend integrated with MongoDB using Mongoose.
+- JWT authentication integrated with protected routes.
+- Socket.IO integrated for real-time device updates.
+- ML services integrated with device telemetry.
+- AI chatbot integrated with device control and energy services.
+- Three.js integrated into the frontend for 3D visualization.
+
+**Testing:**
+
+The project includes:
+
+- Unit testing for input validation.
+- Machine Learning model testing.
+- Chatbot intent testing.
+- API integration testing.
+- Frontend testing using Vitest.
+- Application build and TypeScript checks.
+
+Commands:
+
 ```bash
-npm install                  # root tooling
-npm run install:all          # server + client deps, creates server/.env
-npm run setup:db             # guided MongoDB setup (Atlas / local / embedded), tests the connection
-npm run doctor               # checks Node, deps, .env, MongoDB, API
-npm run dev                  # API :5000 + web :5173
-```
-Open http://localhost:5173 and create an account (9 demo devices are seeded).
-
-**MongoDB, three ways** (`npm run setup:db` configures any of them and tests the connection first):
-1. **Atlas** (free cloud, best for deployment): paste the `mongodb+srv://...` string; add your IP in Network Access.
-2. **Local / Docker**: `npm run db:up` (Docker Desktop must be running) or a local `mongod`.
-3. **Embedded** (default when `MONGO_URI` is empty): the API downloads MongoDB once and saves data in `server/.data`, so nothing needs installing.
-
-## Testing
-```bash
-npm test                 # unit tests: regex validators, ML model, chatbot (no DB needed)
-npm run test:integration # API + real MongoDB: auth, devices, AI, chat (needs MongoDB running)
+npm test
+npm run test:integration
 npm run test:all
+npm run build
+npm run typecheck
 ```
-CI (`.github/workflows/ci.yml`) runs unit + integration (Mongo service container) + client tests + build on every push.
 
-## Monitoring
-- `GET /api/health` returns DB state, uptime, memory and request count (503 when the DB is down); Docker uses it for health checks.
-- The UI shows live API/MongoDB status and latency (sign-in page and dashboard footer).
-- Socket.IO streams device telemetry every 2 s; `npm run doctor` diagnoses setup problems.
+## 💻 10. Installation and Setup
 
-## Troubleshooting
-| Symptom | Fix |
-|---|---|
-| "The API is not responding" / "Request failed" | API isn't running or MongoDB is down. Run `npm run doctor`, then `npm run db:up` and `npm run dev` |
-| `[fatal] No MongoDB available` | Start MongoDB (`npm run db:up`) or set an Atlas `MONGO_URI` |
-| Atlas connection timeout | Add your IP under Atlas > Network Access |
-| Port 5000 busy (macOS AirPlay) | Set `PORT=5001` in `server/.env` and `VITE_PROXY=http://localhost:5001` when running the client |
+Follow these steps to run AuraHome in Visual Studio Code.
 
-## Deploy
-- **Docker (everything):** `docker compose up --build` -> http://localhost:8080 (health-checked Mongo, API and nginx)
-- **Render + Atlas:** push to GitHub, create a Blueprint from `render.yaml`, set `MONGO_URI`, `CLIENT_ORIGIN` (web URL) and, for the web service, `VITE_API_URL` (API URL).
-- **Vercel (client) + Render (API):** set `VITE_API_URL` on Vercel; `vercel.json` handles SPA routing.
+### Step 1: Install Required Software
 
-## API
-`POST /api/auth/register|login` · `GET /api/auth/me` · `GET/POST/PATCH/DELETE /api/devices` · `GET /api/ai/maintenance` · `GET /api/ai/energy` · `POST /api/ai/chat` · `GET /api/health`
+Install the following:
 
-## Structure
+- Visual Studio Code
+- Node.js (Node 20 recommended)
+- npm
+- MongoDB (optional if using embedded MongoDB)
+- Git (optional)
+
+### Step 2: Extract the Project
+
+1. Download the AuraHome project ZIP file.
+2. Extract the ZIP folder.
+3. Open Visual Studio Code.
+4. Select **File → Open Folder**.
+5. Select the extracted `aurahome` project folder.
+
+### Step 3: Open the Terminal
+
+In VS Code, select:
+
+**Terminal → New Terminal**
+
+### Step 4: Install Root Dependencies
+
+```bash
+npm install
 ```
-dataset/   CSV training data + device seed
-server/    Express API, models, ML + chatbot services, simulator, tests
-client/    React app (components, hooks, context, utils, tests)
+
+### Step 5: Install Frontend and Backend Dependencies
+
+```bash
+npm run install:all
 ```
+
+This command installs the frontend and backend dependencies and initializes the server environment file.
+
+### Step 6: Configure MongoDB
+
+Run:
+
+```bash
+npm run setup:db
+```
+
+Follow the instructions to configure your preferred database:
+
+- MongoDB Atlas
+- Local MongoDB
+- Embedded MongoDB
+
+The project also supports Docker-based MongoDB.
+
+### Step 7: Configure Environment Variables
+
+Open:
+
+`server/.env`
+
+Example configuration:
+
+```env
+PORT=5000
+MONGO_URI=
+JWT_SECRET=change-me-in-production
+CLIENT_ORIGIN=http://localhost:3000
+ANTHROPIC_API_KEY=
+ANTHROPIC_MODEL=claude-sonnet-5-5
+```
+
+Keep the Anthropic API key optional. The built-in chatbot intent engine works without it.
+
+For production, replace the JWT secret with a secure value.
+
+### Step 8: Check Project Configuration
+
+```bash
+npm run doctor
+```
+
+This command checks the development environment and helps identify configuration problems.
+
+### Step 9: Run the Application
+
+```bash
+npm run dev
+```
+
+This starts both the backend server and frontend development server.
+
+### Step 10: Open the Application
+
+Open your browser and visit:
+
+**http://localhost:3000**
+
+Create a new account or log in to access the smart home dashboard.
+
+The application seeds nine demo devices when a new account is registered.
+
+## 📂 11. Project Structure
+
+```text
+aurahome/
+│
+├── client/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── Dashboard.jsx
+│   │   │   ├── AuthPage.jsx
+│   │   │   ├── ChatBot.jsx
+│   │   │   ├── DeviceCard.jsx
+│   │   │   ├── EnergyChart.jsx
+│   │   │   ├── HomeScene3D.jsx
+│   │   │   └── MaintenancePanel.jsx
+│   │   │
+│   │   ├── context/
+│   │   ├── hooks/
+│   │   ├── lab/
+│   │   ├── App.jsx
+│   │   └── styles.css
+│   │
+│   └── tests/
+│
+├── server/
+│   ├── src/
+│   │   ├── config/
+│   │   ├── middleware/
+│   │   ├── models/
+│   │   ├── routes/
+│   │   ├── services/
+│   │   ├── utils/
+│   │   ├── app.js
+│   │   ├── index.js
+│   │   └── seed.js
+│   │
+│   ├── tests/
+│   ├── .env.example
+│   └── package.json
+│
+├── dataset/
+│   ├── energy_usage.csv
+│   ├── maintenance_data.csv
+│   └── devices_seed.json
+│
+├── scripts/
+├── docker-compose.yml
+├── package.json
+└── README.md
+```
+
+## 🚀 12. Applications
+
+AuraHome can be used in the following areas:
+
+- Smart residential home automation.
+- Intelligent lighting and temperature control.
+- Energy consumption monitoring.
+- Predictive maintenance of smart appliances.
+- Centralized device management.
+- AI-assisted home operations.
+- Smart home research and educational demonstrations.
+
+## 🌟 13. Advantages
+
+- Centralized smart home management.
+- Real-time device monitoring.
+- Intelligent maintenance predictions.
+- Energy usage forecasting.
+- Natural-language device control.
+- Interactive 3D home visualization.
+- Secure user authentication.
+- Responsive user interface.
+
+## 🔮 14. Future Enhancements
+
+- Integration with physical IoT hardware.
+- Support for additional smart home sensors.
+- Advanced deep learning prediction models.
+- Voice-controlled home automation.
+- Mobile application development.
+- Enhanced energy optimization.
+- Integration with additional smart home platforms.
+
+## 📊 15. Expected Outcome
+
+The expected outcome is a centralized AI-powered smart home automation application that allows users to monitor and control devices, predict possible maintenance requirements, analyze energy consumption, and interact with an intelligent chatbot.
+
+The system demonstrates how MERN Stack development, Artificial Intelligence, Machine Learning, and real-time communication can be combined to develop an intelligent home automation solution.
+
+## 👨‍💻 16. Conclusion
+
+AuraHome demonstrates the integration of modern web technologies with Artificial Intelligence and Machine Learning to improve smart home management.
+
+By combining real-time device monitoring, predictive maintenance, energy forecasting, chatbot assistance, and interactive 3D visualization, the project provides a comprehensive smart home automation platform.
+
+The project also demonstrates practical implementation of full-stack web development, database integration, authentication, API development, AI/ML concepts, and software testing.
+
+---
+
+⭐ **AuraHome – Making Homes Smarter, Safer, and More Intelligent!** 🏠
